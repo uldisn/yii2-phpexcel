@@ -536,7 +536,9 @@ class Excel extends Widget
                         ->applyFromArray($column['headerStyle']);
                 }
                 if ($this->freezeHeader) {
-                    $activeSheet->freezePaneByColumnAndRow(1, $row + 1);
+                    // PhpSpreadsheet >=2.0 removed freezePaneByColumnAndRow();
+                    // the array form maps to [columnIndex, row] (1-based) - identical behaviour.
+                    $activeSheet->freezePane([1, $row + 1]);
                 }
                 if ($this->autoFilter) {
                     $activeSheet->setAutoFilter('A' . $row . ':' . $col . $row);
